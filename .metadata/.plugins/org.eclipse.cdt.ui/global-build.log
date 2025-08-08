@@ -1,0 +1,40 @@
+10:05:31 **** Incremental Build of configuration Debug for project source ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'setRGB':
+../Core/Src/main.c:179:5: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  179 |     if (R > 255) R = 255; if (R < 0) R = 0;
+      |     ^~
+../Core/Src/main.c:179:27: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  179 |     if (R > 255) R = 255; if (R < 0) R = 0;
+      |                           ^~
+../Core/Src/main.c:180:5: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  180 |     if (G > 255) G = 255; if (G < 0) G = 0;
+      |     ^~
+../Core/Src/main.c:180:27: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  180 |     if (G > 255) G = 255; if (G < 0) G = 0;
+      |                           ^~
+../Core/Src/main.c:181:5: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  181 |     if (B > 255) B = 255; if (B < 0) B = 0;
+      |     ^~
+../Core/Src/main.c:181:27: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  181 |     if (B > 255) B = 255; if (B < 0) B = 0;
+      |                           ^~
+arm-none-eabi-gcc -o "source.elf" @"objects.list"   -mcpu=cortex-m3 -T"C:\Users\ADMIN\Documents\UIT school\HK5\TK - HTN\DoAn\Code\source\STM32F103C8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="source.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: source.elf
+ 
+arm-none-eabi-size  source.elf 
+arm-none-eabi-objdump -h -S source.elf  > "source.list"
+   text	   data	    bss	    dec	    hex	filename
+  19900	    112	   2056	  22068	   5634	source.elf
+Finished building: default.size.stdout
+ 
+Finished building: source.list
+ 
+10:05:36 **** Incremental Build of configuration Debug for project source ****
+make -j12 all 
+arm-none-eabi-size  source.elf 
+   text	   data	    bss	    dec	    hex	filename
+  19900	    112	   2056	  22068	   5634	source.elf
+Finished building: default.size.stdout
+ 
